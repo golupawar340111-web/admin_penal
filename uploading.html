@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanha Herbal Care | Product Admin Panel</title>
+    <link rel="stylesheet" href="uploading.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h2>Kanha Admin <span>Herbal Care Panel</span></h2>
+            </div>
+            <button class="btn btn-primary" onclick="openModal()"><i class="fas fa-plus"></i> नई बीमारी जोड़ें</button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-disease icon-disease"></i>
+                <div>
+                    <h3 id="total-count">0</h3>
+                    <p>कुल बीमारियाँ</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3>बीमारियाँ प्रबंधन सूची</h3>
+            <div class="responsive-table">
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>बीमारी का नाम</th>
+                            <th>केटेगरी / Tag</th>
+                            <th>कीमत (Price)</th>
+                            <th>विवरण (Description)</th>
+                            <th>Video Link</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title">नई बीमारी जोड़ें</h3>
+                <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="product-id">
+                
+                <div class="form-group">
+                    <label><i class="fas fa-file-signature"></i> बीमारी का नाम</label>
+                    <input type="text" id="p-title" placeholder="जैसे: जोड़ों का दर्द" required>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-tags"></i> केटेगरी चुनें</label>
+                        <select id="p-category" required>
+                            <option value="">-- चुनें --</option>
+                            <option value="gupt rog">गुप्त रोग (gupt rog)</option>
+                            <option value="jodo ke dard">जोड़ों का दर्द (jodo ke dard)</option>
+                            <option value="dad khaj khujli">दाद खाज खुजली (dad khaj khujli)</option>
+                            <option value="kil muhase">कील मुहासे (kil muhase)</option>
+                            <option value="bawasir">बवासीर (bawasir)</option>
+                            <option value="sugar">शुगर / मधुमेह (sugar)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-indian-rupee-sign"></i> कीमत (₹/माह)</label>
+                        <input type="number" id="p-price" placeholder="जैसे: 1800" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> विवरण (Description)</label>
+                    <textarea id="p-desc" rows="3" placeholder="बीमारी के लक्षण या दवा की जानकारी लिखें..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fab fa-youtube"></i> YouTube Video Link</label>
+                    <input type="url" id="p-video" placeholder="https://youtube.com/watch?v=...">
+                </div>
+
+                <div class="form-group toggle-group">
+                    <label class="switch">
+                        <input type="checkbox" id="p-status" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span>वेबसाइट पर Live दिखाएं (Show)</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">रद्द करें</button>
+                <button class="btn btn-primary" onclick="saveProduct()"><i class="fas fa-save"></i> Save करें</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">डेटा सुरक्षित कर दिया गया है!</div>
+
+    <script src="uploading.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel | Kanha Herbal Care</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="admin.css">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    /* Review Section Specific Custom Styles */
+    .stars { color: #f1c40f; font-size: 1rem; }
+    .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; display: inline-block; }
+    .b-show { background: #e8f5e9; color: #2e7d32; }
+    .b-hide { background: #fff3e0; color: #ef6c00; }
+    .review-actions { display: flex; gap: 6px; }
+    .btn-action { border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; color: #fff; font-size: 0.8rem; font-weight: bold; display: flex; align-items: center; gap: 4px; }
+    .btn-show { background: #2e7d32; }
+    .btn-hide { background: #ef6c00; }
+    .btn-delete { background: var(--maroon); }
+    .btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<aside id="side">
+    <div class="lg"><i class="fas fa-leaf"></i><div><b>Kanha Admin</b><span>Herbal Care Panel</span></div></div>
+    <nav id="nv">
+        <small>मुख्य</small>
+        <div class="nlink on" data-p="dash"><i class="fas fa-gauge-high"></i>Dashboard</div>
+        <div class="nlink" data-p="leads"><i class="fab fa-whatsapp"></i>WhatsApp Leads</div>
+        <small>कंटेंट</small>
+        <a href="uploading.html" class="nlink" data-p="cond"><i class="fas fa-disease"></i>uploading(videos,etc)</a>
+        <div class="nlink" data-p="hero"><i class="fas fa-image"></i>Hero Section</div>
+        <div class="nlink" data-p="admin-reviews" onclick="loadAllReviews()"><i class="fas fa-star"></i>मरीज Reviews</div>
+        <div class="nlink" data-p="testi"><i class="fas fa-star"></i>Testimonials</div>
+        <div class="nlink" data-p="gallery"><i class="fas fa-images"></i>Gallery</div>
+        <small>सेटिंग्स</small>
+        <div class="nlink" data-p="contact"><i class="fas fa-address-book"></i>Contact Info</div>
+        <div class="nlink" data-p="theme"><i class="fas fa-palette"></i>Theme रंग</div>
+        <div class="nlink" data-p="seo"><i class="fas fa-magnifying-glass-chart"></i>SEO</div>
+        <div class="nlink" data-p="users"><i class="fas fa-user-shield"></i>Admin Users</div>
+        <div class="nlink" data-p="backup"><i class="fas fa-database"></i>Backup</div>
+    </nav>
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,.08)">
+        <a href="index.html" class="btn btn-o" style="width:100%;justify-content:center;background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.15)"><i class="fas fa-house"></i> साइट देखें</a>
+    </div>
+</aside>
+
+<div id="main">
+    <div id="top">
+        <div style="display:flex;align-items:center;gap:12px">
+            <button id="hb" class="icobtn" style="display:none"><i class="fas fa-bars"></i></button>
+            <h1 id="ttl">Dashboard<small>संगठन का पूरा नियंत्रण यहाँ से</small></h1>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+            <div class="icobtn" style="width:36px;height:36px;background:var(--cream)"><i class="fas fa-bell"></i></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--maroon);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700">KH</div>
+        </div>
+    </div>
+
+    <div class="wrap">
+
+        <section class="pg on" id="dash">
+            <div class="grid g4" style="margin-bottom:22px">
+                <div class="card stat"><i style="background:var(--maroon)" class="fas fa-disease"></i><div><b id="s1">6</b><span>कुल बीमारियाँ</span></div></div>
+                <div class="card stat"><i style="background:#25d366" class="fab fa-whatsapp"></i><div><b id="s2">38</b><span>WhatsApp Leads</span></div></div>
+                <div class="card stat"><i style="background:var(--turmeric)" class="fas fa-star"></i><div><b>12</b><span>Testimonials</span></div></div>
+                <div class="card stat"><i style="background:var(--green)" class="fas fa-eye"></i><div><b>2,140</b><span>Website Visits</span></div></div>
+            </div>
+
+            <div class="grid g2">
+                <div class="card">
+                    <div class="row" style="margin-bottom:14px"><h3 class="f" style="font-size:1rem">हाल की Leads</h3><span class="badge b-on">Live</span></div>
+                    <table>
+                        <tr><th>नाम</th><th>समस्या</th><th>समय</th></tr>
+                        <tr><td>सुनीता वर्मा</td><td>जोड़ों का दर्द</td><td>2 घंटे पहले</td></tr>
+                        <tr><td>राजेश पटेल</td><td>डायबिटीज़</td><td>5 घंटे पहले</td></tr>
+                        <tr><td>मीरा जोशी</td><td>त्वचा रोग</td><td>कल</td></tr>
+                    </table>
+                </div>
+                <div class="card">
+                    <h3 class="f" style="font-size:1rem;margin-bottom:14px">Quick Actions</h3>
+                    <div style="display:flex;flex-direction:column;gap:8px">
+                        <div class="nlink" style="background:var(--cream)" onclick="go('cond')"><i class="fas fa-plus-circle"></i>नई बीमारी जोड़ें</div>
+                        <div class="nlink" style="background:var(--cream)" onclick="go('hero')"><i class="fas fa-pen"></i>Hero Section बदलें</div>
+                        <div class="nlink" style="background:var(--cream)" onclick="go('leads')"><i class="fab fa-whatsapp"></i>सभी Leads देखें</div>
+                        <div class="nlink" style="background:var(--cream)" onclick="go('backup')"><i class="fas fa-cloud-arrow-down"></i>Backup लें</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pg" id="leads">
+            <div class="row"><h2 class="f" style="font-size:1.2rem">WhatsApp Leads</h2><button class="btn btn-o btn-sm"><i class="fas fa-download"></i> Export CSV</button></div>
+            <div class="card">
+                <table>
+                    <tr><th>नाम</th><th>नंबर</th><th>बीमारी</th><th>तारीख</th><th>Status</th><th></th></tr>
+                    <tr><td>सुनीता वर्मा</td><td>98xxxxxx21</td><td>जोड़ों का दर्द</td><td>19 जून</td><td><span class="badge b-on">New</span></td><td class="tools"><button class="icobtn"><i class="fab fa-whatsapp"></i></button></td></tr>
+                    <tr><td>राजेश पटेल</td><td>97xxxxxx08</td><td>डायबिटीज़</td><td>19 जून</td><td><span class="badge b-off">Closed</span></td><td class="tools"><button class="icobtn"><i class="fab fa-whatsapp"></i></button></td></tr>
+                    <tr><td>मीरा जोशी</td><td>96xxxxxx45</td><td>त्वचा रोग</td><td>18 जून</td><td><span class="badge b-on">New</span></td><td class="tools"><button class="icobtn"><i class="fab fa-whatsapp"></i></button></td></tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="pg" id="cond">
+            <div class="row"><h2 class="f" style="font-size:1.2rem">बीमारियाँ प्रबंधन</h2><button class="btn btn-p" onclick="openM()"><i class="fas fa-plus"></i> नई बीमारी जोड़ें</button></div>
+            <div class="card">
+                <table>
+                    <tr><th>बीमारी</th><th>Tag</th><th>कीमत</th><th>Video</th><th>Status</th><th>Actions</th></tr>
+                    <tr><td>जोड़ों का दर्द / गठिया</td><td>हड्डी व जोड़</td><td>₹1,800/माह</td><td><i class="fas fa-circle-check" style="color:var(--green)"></i></td><td><span class="badge b-on">Live</span></td><td class="tools"><button class="icobtn" onclick="openM()"><i class="fas fa-pen"></i></button><button class="icobtn"><i class="fas fa-trash"></i></button></td></tr>
+                    <tr><td>डायबिटीज़ (मधुमेह)</td><td>चयापचय</td><td>₹2,500/माह</td><td><i class="fas fa-circle-check" style="color:var(--green)"></i></td><td><span class="badge b-on">Live</span></td><td class="tools"><button class="icobtn" onclick="openM()"><i class="fas fa-pen"></i></button><button class="icobtn"><i class="fas fa-trash"></i></button></td></tr>
+                    <tr><td>त्वचा रोग व एलर्जी</td><td>त्वचा</td><td>₹1,200/माह</td><td><i class="fas fa-circle-check" style="color:var(--green)"></i></td><td><span class="badge b-on">Live</span></td><td class="tools"><button class="icobtn" onclick="openM()"><i class="fas fa-pen"></i></button><button class="icobtn"><i class="fas fa-trash"></i></button></td></tr>
+                    <tr><td>पेट व पाचन समस्या</td><td>पाचन</td><td>₹900/माह</td><td><i class="fas fa-circle-xmark" style="color:var(--maroon)"></i></td><td><span class="badge b-off">Draft</span></td><td class="tools"><button class="icobtn" onclick="openM()"><i class="fas fa-pen"></i></button><button class="icobtn"><i class="fas fa-trash"></i></button></td></tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="pg" id="hero">
+            <h2 class="f" style="font-size:1.2rem;margin-bottom:18px">Hero Section</h2>
+            <div class="card">
+                <div class="fld"><label><i class="fas fa-tag"></i>Eyebrow Badge</label><input value="100% प्राकृतिक जड़ी-बूटी आधारित उपचार"></div>
+                <div class="fld"><label><i class="fas fa-heading"></i>मुख्य शीर्षक</label><input value="बीमारी की जड़ तक जाकर स्थायी इलाज"></div>
+                <div class="fld"><label><i class="fas fa-align-left"></i>विवरण</label><textarea rows="3">कान्हा हर्बल केयर में हम हर बीमारी का cause समझकर, सदियों पुरानी आयुर्वेदिक विधियों से उसका जड़ से समाधान करते हैं।</textarea></div>
+                <div class="grid g3">
+                    <div class="fld"><label>अनुभव (वर्ष)</label><input value="15+"></div>
+                    <div class="fld"><label>संतुष्ट मरीज़</label><input value="8000+"></div>
+                    <div class="fld"><label>प्राकृतिक %</label><input value="100%"></div>
+                </div>
+                <button class="btn btn-p"><i class="fas fa-floppy-disk"></i> Save Changes</button>
+            </div>
+        </section>
+
+        <section class="pg" id="admin-reviews">
+            <div class="row">
+                <h2 class="f" style="font-size:1.2rem"><i class="fas fa-comments"></i> मरीज समीक्षा प्रबंधन Panel</h2>
+                <button class="btn btn-p btn-sm" onclick="loadAllReviews()"><i class="fas fa-sync"></i> रिफ्रेश डेटा</button>
+            </div>
+            <div class="card" style="padding:0; overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr style="background:#f8f9fa;">
+                            <th>मरीज का नाम</th>
+                            <th>शहर/पता</th>
+                            <th>रेटिंग</th>
+                            <th>समीक्षा/संदेश</th>
+                            <th>Status</th>
+                            <th>नियंत्रण (Actions)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviews-body-list">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 30px; color:#7f8c8d;">रिव्यू लोड हो रहे हैं...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="pg" id="testi">
+            <div class="row"><h2 class="f" style="font-size:1.2rem">Testimonials</h2><button class="btn btn-p"><i class="fas fa-plus"></i> नया जोड़ें</button></div>
+            <div class="grid g3">
+                <div class="card"><div style="color:var(--turmeric);margin-bottom:8px"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px">"3 महीने के इलाज के बाद मेरे जोड़ों का दर्द काफी कम हो गया।"</p><div class="row" style="margin:0"><b style="font-size:.85rem">सुनीता वर्मा</b><button class="icobtn"><i class="fas fa-pen"></i></button></div></div>
+                <div class="card"><div style="color:var(--turmeric);margin-bottom:8px"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px">"मेरा शुगर लेवल अब काफी संतुलित रहता है।"</p><div class="row" style="margin:0"><b style="font-size:.85rem">राजेश पटेल</b><button class="icobtn"><i class="fas fa-pen"></i></button></div></div>
+                <div class="card"><div style="color:var(--turmeric);margin-bottom:8px"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px">"त्वचा की एलर्जी अब काफी हद तक ठीक हो गई है।"</p><div class="row" style="margin:0"><b style="font-size:.85rem">मीरा जोशी</b><button class="icobtn"><i class="fas fa-pen"></i></button></div></div>
+            </div>
+        </section>
+
+        <section class="pg" id="gallery">
+            <div class="row"><h2 class="f" style="font-size:1.2rem">Gallery</h2><button class="btn btn-p"><i class="fas fa-upload"></i> Upload Image</button></div>
+            <div class="card" style="text-align:center;padding:50px 20px;color:var(--ink-soft)">
+                <i class="fas fa-images" style="font-size:2rem;margin-bottom:10px;display:block;color:var(--line)"></i>
+                Gallery खाली है — Upload बटन से तस्वीरें जोड़ें
+            </div>
+        </section>
+
+        <section class="pg" id="contact">
+            <h2 class="f" style="font-size:1.2rem;margin-bottom:18px">Contact Information</h2>
+            <div class="card">
+                <div class="grid g2">
+                    <div class="fld"><label><i class="fab fa-whatsapp"></i>WhatsApp नंबर</label><input value="+91 98765 43210"></div>
+                    <div class="fld"><label><i class="fas fa-phone"></i>कॉल नंबर</label><input value="+91 98765 43210"></div>
+                </div>
+                <div class="fld"><label><i class="fas fa-location-dot"></i>पता</label><input value="इंदौर, मध्य प्रदेश"></div>
+                <div class="fld"><label><i class="fas fa-clock"></i>समय</label><input value="सोम–शनि: सुबह 9 — शाम 7"></div>
+                <div class="sec-t"><i class="fas fa-share-nodes"></i>सोशल लिंक्स</div>
+                <div class="grid g2">
+                    <div class="fld"><label><i class="fab fa-instagram"></i>Instagram</label><input placeholder="https://instagram.com/..."></div>
+                    <div class="fld"><label><i class="fab fa-youtube"></i>YouTube</label><input placeholder="https://youtube.com/..."></div>
+                </div>
+                <button class="btn btn-p"><i class="fas fa-floppy-disk"></i> Save Changes</button>
+            </div>
+        </section>
+
+        <section class="pg" id="theme">
+            <h2 class="f" style="font-size:1.2rem;margin-bottom:18px">Theme रंग</h2>
+            <div class="card">
+                <div class="sec-t"><i class="fas fa-droplet"></i>Primary Color</div>
+                <div style="display:flex;gap:12px;margin-bottom:10px">
+                    <div style="width:42px;height:42px;border-radius:50%;background:#2d4a3a;border:3px solid var(--ink)"></div>
+                    <div style="width:42px;height:42px;border-radius:50%;background:#1b4d6b"></div>
+                    <div style="width:42px;height:42px;border-radius:50%;background:#5a3a8a"></div>
+                    <div style="width:42px;height:42px;border-radius:50%;background:#1e6b3a"></div>
+                </div>
+                <div class="sec-t"><i class="fas fa-droplet"></i>Accent Color</div>
+                <div style="display:flex;gap:12px;margin-bottom:18px">
+                    <div style="width:42px;height:42px;border-radius:50%;background:#c8862d;border:3px solid var(--ink)"></div>
+                    <div style="width:42px;height:42px;border-radius:50%;background:#b9963f"></div>
+                    <div style="width:42px;height:42px;border-radius:50%;background:#c0392b"></div>
+                </div>
+                <button class="btn btn-p"><i class="fas fa-check"></i> Theme Apply करें</button>
+            </div>
+        </section>
+
+        <section class="pg" id="seo">
+            <h2 class="f" style="font-size:1.2rem;margin-bottom:18px">SEO Settings</h2>
+            <div class="card">
+                <div class="fld"><label><i class="fas fa-heading"></i>Page Title</label><input value="Kanha Herbal Care | प्राकृतिक आयुर्वेदिक उपचार"></div>
+                <div class="fld"><label><i class="fas fa-align-left"></i>Meta Description</label><textarea rows="3">Kanha Herbal Care — प्राकृतिक जड़ी-बूटियों से बीमारियों का स्थायी समाधान।</textarea></div>
+                <div class="fld"><label><i class="fas fa-key"></i>Keywords</label><input value="आयुर्वेदिक इलाज, हर्बल केयर, मधुमेह, जोड़ों का दर्द"></div>
+                <button class="btn btn-p"><i class="fas fa-floppy-disk"></i> Save Changes</button>
+            </div>
+        </section>
+
+        <section class="pg" id="users">
+            <div class="row"><h2 class="f" style="font-size:1.2rem">Admin Users</h2><button class="btn btn-p"><i class="fas fa-user-plus"></i> Admin जोड़ें</button></div>
+            <div class="card">
+                <table>
+                    <tr><th>नाम</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>
+                    <tr><td>Dr. Kanha</td><td>admin@kanhaherbal.com</td><td>Super Admin</td><td><span class="badge b-on">Active</span></td><td class="tools"><button class="icobtn"><i class="fas fa-pen"></i></button></td></tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="pg" id="backup">
+            <h2 class="f" style="font-size:1.2rem;margin-bottom:18px">Backup & Export</h2>
+            <div class="grid g3">
+                <div class="card"><i class="fas fa-database" style="color:var(--maroon);font-size:1.3rem;margin-bottom:10px"></i><h3 style="font-size:.95rem;margin-bottom:6px">Full Backup</h3><p style="font-size:.8rem;color:var(--ink-soft);margin-bottom:14px">सभी डेटा JSON में डाउनलोड करें</p><button class="btn btn-o btn-sm"><i class="fas fa-download"></i> Download</button></div>
+                <div class="card"><i class="fas fa-file-csv" style="color:var(--maroon);font-size:1.3rem;margin-bottom:10px"></i><h3 style="font-size:.95rem;margin-bottom:6px">Leads Export</h3><p style="font-size:.8rem;color:var(--ink-soft);margin-bottom:14px">सभी Leads CSV में Export करें</p><button class="btn btn-o btn-sm"><i class="fas fa-download"></i> Export</button></div>
+                <div class="card"><i class="fas fa-triangle-exclamation" style="color:var(--maroon);font-size:1.3rem;margin-bottom:10px"></i><h3 style="font-size:.95rem;margin-bottom:6px">Danger Zone</h3><p style="font-size:.8rem;color:var(--ink-soft);margin-bottom:14px">सभी डेटा रीसेट करें</p><button class="btn btn-d btn-sm"><i class="fas fa-trash"></i> Reset</button></div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<div class="ov" id="ov">
+    <div class="mb">
+        <h3>नई बीमारी जोड़ें <button class="icobtn" onclick="closeM()"><i class="fas fa-xmark"></i></button></h3>
+        <div class="mbody">
+            <div class="fld"><label><i class="fas fa-disease"></i>बीमारी का नाम</label><input placeholder="जैसे: जोड़ों का दर्द"></div>
+            <div class="grid g2">
+                <div class="fld"><label>Tag/Category</label><input placeholder="जैसे: हड्डी व जोड़"></div>
+                <div class="fld"><label>कीमत</label><input placeholder="₹1,800/माह"></div>
+            </div>
+            <div class="fld"><label><i class="fas fa-align-left"></i>विवरण</label><textarea rows="3" placeholder="कारण और इलाज की जानकारी"></textarea></div>
+            <div class="fld"><label><i class="fab fa-youtube"></i>YouTube Video Link</label><input placeholder="https://youtube.com/watch?v=..."></div>
+            <div class="fld"><label><i class="fas fa-seedling"></i>जड़ी-बूटी (comma separated)</label><input placeholder="शल्लकी, गुग्गुल"></div>
+            <div class="tg"><input type="checkbox" id="lv" checked><label class="sw" for="lv"></label><span style="font-size:.85rem">वेबसाइट पर Live दिखाएं</span></div>
+        </div>
+        <div class="mfoot"><button class="btn btn-o" onclick="closeM()">रद्द करें</button><button class="btn btn-p" onclick="saveM()"><i class="fas fa-floppy-disk"></i> Save करें</button></div>
+    </div>
+</div>
+
+<div id="toast"><i class="fas fa-circle-check"></i><span id="tt">Saved!</span></div>
+<script src="admin.js"></script>
+</body>
+</html>

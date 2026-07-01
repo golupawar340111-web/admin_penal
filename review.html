@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>रिव्यू प्रबंधन panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d4a3a;
+            --maroon: #b22222;
+            --blue: #2980b9;
+            --ink: #2c3e50;
+            --ink-soft: #7f8c8d;
+            --bg: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            margin: 0;
+            padding: 12px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #fff;
+            padding: 12px 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .header h2 { margin: 0; font-size: 1.2rem; color: var(--primary); }
+        .refresh-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .reviews-table-wrapper {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        th {
+            background: #f1f5f9;
+            color: var(--ink);
+            font-weight: 600;
+        }
+        .stars { color: #f1c40f; font-size: 1rem; }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .b-show { background: #e8f5e9; color: #2e7d32; }
+        .b-hide { background: #fff3e0; color: #ef6c00; }
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-action {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s;
+        }
+        .btn-show { background: #2e7d32; }
+        .btn-hide { background: #ef6c00; }
+        .btn-delete { background: var(--maroon); }
+        .btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+        
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            left: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: #333;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1000;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media screen and (max-width: 768px) {
+            .header h2 { font-size: 1rem; }
+            .refresh-btn { padding: 6px 10px; font-size: 0.8rem; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead { display: none; } 
+            tr {
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                margin-bottom: 15px;
+                padding: 12px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            }
+            td {
+                border: none;
+                padding: 6px 0;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            td::before {
+                font-weight: bold;
+                font-size: 0.75rem;
+                color: var(--ink-soft);
+                text-transform: uppercase;
+                margin-bottom: 2px;
+            }
+            td:nth-of-type(1)::before { content: "मरीज का नाम:"; }
+            td:nth-of-type(2)::before { content: "शहर/पता:"; }
+            td:nth-of-type(3)::before { content: "रेटिंग:"; }
+            td:nth-of-type(4)::before { content: "समीक्षा/संदेश:"; }
+            td:nth-of-type(5)::before { content: "Status:"; }
+            td:nth-of-type(6)::before { content: "एक्शन्स:"; }
+            td:last-child {
+                border-top: 1px dashed #edf2f7;
+                margin-top: 8px;
+                padding-top: 12px;
+                width: 100%;
+            }
+            .actions { width: 100%; justify-content: space-between; }
+            .btn-action { flex: 1; justify-content: center; font-size: 0.8rem; padding: 8px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2><i class="fas fa-comments"></i> मरीज समीक्षा प्रबंधन Panel</h2>
+        <button class="refresh-btn" onclick="loadAllReviews()"><i class="fas fa-sync"></i> रिफ्रेश</button>
+    </div>
+
+    <div class="reviews-table-wrapper">
+        <table id="reviews-table">
+            <thead>
+                <tr>
+                    <th>मरीज का नाम</th>
+                    <th>शहर/पता</th>
+                    <th>रेटिंग</th>
+                    <th>समीक्षा/संदेश</th>
+                    <th>Status</th>
+                    <th>एक्शन्स (नियंत्रण)</th>
+                </tr>
+            </thead>
+            <tbody id="reviews-body">
+                <tr>
+                    <td colspan="6" style="text-align: center; color: var(--ink-soft); padding: 30px;">रिव्यू लोड हो रहे हैं...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="toast">संदेश यहाँ दिखेगा</div>
+
+    <script>
+        const SUPABASE_URL = "https://olmziguzyzkxrxtoqist.supabase.co";
+        // Unified Anon Key Setup to clear 401 error
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sbXppZ3V6eXpreHJ4dG9xaXN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4ODI2NDIsImV4cCI6MjA5NzQ1ODY0Mn0.HS6vA4-nzCBCZyCl8ana3q_JpRzEojCVnBn8keR4BEA";
+
+        const globalHeaders = {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+        };
+
+        // 1. Load All Reviews From Supabase
+        async function loadAllReviews() {
+            const tbody = document.getElementById('reviews-body');
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/review?order=id.desc`, {
+                    method: 'GET',
+                    headers: globalHeaders
+                });
+                
+                if(!response.ok) throw new Error("Fetch failed");
+                const reviews = await response.json();
+                
+                tbody.innerHTML = '';
+                if(reviews.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px;">कोई रिव्यू नहीं मिला।</td></tr>`;
+                    return;
+                }
+
+                reviews.forEach(rev => {
+                    const tr = document.createElement('tr');
+                    
+                    let starHTML = '<span class="stars">';
+                    for(let i=0; i<(rev.rating || 5); i++) { starHTML += '★'; }
+                    starHTML += '</span>';
+
+                    const statusClass = rev.status === 'show' ? 'b-show' : 'b-hide';
+                    const statusText = rev.status === 'show' ? 'Live (Show)' : 'Hidden (Hide)';
+
+                    tr.innerHTML = `
+                        <td><strong>${rev.name || ''} ${rev.surname || ''}</strong></td>
+                        <td><small>${rev.address || 'नॉट अवेलेबल'}</small></td>
+                        <td>${starHTML}</td>
+                        <td><span style="font-size:0.9rem;">${rev.description || ''}</span></td>
+                        <td><span class="badge ${statusClass}">${statusText}</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn-action btn-show" onclick="updateStatus(${rev.id}, 'show')" ${rev.status === 'show' ? 'disabled' : ''}><i class="fas fa-eye"></i> Show</button>
+                                <button class="btn-action btn-hide" onclick="updateStatus(${rev.id}, 'hide')" ${rev.status === 'hide' ? 'disabled' : ''}><i class="fas fa-eye-slash"></i> Hide</button>
+                                <button class="btn-action btn-delete" onclick="deleteReview(${rev.id})"><i class="fas fa-trash"></i> Del</button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red; padding:30px;">डेटा लोड करने में समस्या आई!</td></tr>`;
+            }
+        }
+
+        // 2. Update Review Status
+        async function updateStatus(id, newStatus) {
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/review?id=eq.${id}`, {
+                    method: 'PATCH',
+                    headers: globalHeaders,
+                    body: JSON.stringify({ status: newStatus })
+                });
+                if(!response.ok) throw new Error("Update failed");
+                showToast(`रिव्यू स्टेटस अपडेट हुआ: ${newStatus === 'show' ? 'Live' : 'Hidden'}`);
+                loadAllReviews();
+            } catch (err) {
+                showToast("स्टेटas अपडेट करने में फेलियर!", "var(--maroon)");
+            }
+        }
+
+        // 3. Delete Review
+        async function deleteReview(id) {
+            if(!confirm("क्या आप वाकई इस रिव्यू को हमेशा के लिए डिलीट करना चाहते हैं?")) return;
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/review?id=eq.${id}`, {
+                    method: 'DELETE',
+                    headers: globalHeaders
+                });
+                if(!response.ok) throw new Error("Delete failed");
+                showToast("रिव्यू हमेशा के लिए हटा दिया गया!");
+                loadAllReviews();
+            } catch (err) {
+                showToast("डिलीट करने में एरर आया!", "var(--maroon)");
+            }
+        }
+
+        function showToast(msg, bg = "#2d4a3a") {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.background = bg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3000);
+        }
+
+        window.onload = loadAllReviews;
+    </script>
+</body>
+</html>
